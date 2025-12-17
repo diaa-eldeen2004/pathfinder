@@ -7,11 +7,17 @@ const SELECTED_CAREERS_KEY = 'pathFinderCareers';
 const THEME_KEY = 'pathFinderTheme';
 const FAVORITES_KEY = 'pathFinderFavorites';
 
+// Initialize dark mode immediately (before DOMContentLoaded for instant theme application)
+(function() {
+    const savedTheme = localStorage.getItem(THEME_KEY) || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+})();
+
 // Initialize page-specific functionality
 document.addEventListener('DOMContentLoaded', function() {
     const currentPage = window.location.pathname.split('/').pop() || 'index.html';
     
-    // Initialize dark mode
+    // Initialize dark mode toggle functionality
     initializeDarkMode();
     
     if (currentPage === 'interests.html') {
